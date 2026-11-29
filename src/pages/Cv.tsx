@@ -2,7 +2,7 @@
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
-import cvUrl from "../assets/Amanda Valencia CV-26-09-24.pdf";
+import cvUrl from "../assets/Amanda Valencia CV- 2026-11-29.pdf";
 import "./Cv.css";
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
@@ -40,26 +40,37 @@ export const Cv = () => {
             </a>
           </div>
         </header>
-        <div ref={containerRef} className="cv-document" aria-label="Amanda Valencias CV">
+        <div
+          ref={containerRef}
+          className="cv-document"
+          aria-label="Amanda Valencias CV"
+        >
           <Document
             file={cvUrl}
             onLoadSuccess={({ numPages }) => setNumPages(numPages)}
             loading={<p role="status">Laddar CV…</p>}
             error={
               <p role="alert">
-                CV:t kunde inte visas. <a href={cvUrl}>Öppna PDF-filen</a> istället.
+                CV:t kunde inte visas. <a href={cvUrl}>Öppna PDF-filen</a>{" "}
+                istället.
               </p>
             }
           >
-            {width > 0 && Array.from({ length: numPages }, (_, index) => (
-              <Page
-                key={index + 1}
-                pageNumber={index + 1}
-                width={width}
-                loading={<p role="status">Laddar sida {index + 1}…</p>}
-                error={<p role="alert">Sidan kunde inte visas. <a href={cvUrl}>Öppna PDF-filen</a>.</p>}
-              />
-            ))}
+            {width > 0 &&
+              Array.from({ length: numPages }, (_, index) => (
+                <Page
+                  key={index + 1}
+                  pageNumber={index + 1}
+                  width={width}
+                  loading={<p role="status">Laddar sida {index + 1}…</p>}
+                  error={
+                    <p role="alert">
+                      Sidan kunde inte visas.{" "}
+                      <a href={cvUrl}>Öppna PDF-filen</a>.
+                    </p>
+                  }
+                />
+              ))}
           </Document>
         </div>
       </div>
